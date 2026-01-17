@@ -1,0 +1,42 @@
+# Terraform Variables Configuration File
+# Copy this to terraform.tfvars and customize for your deployment
+
+# AWS Configuration
+aws_region = "us-east-1"
+
+# Environment
+environment = "dev"
+
+# EC2 Configuration
+instance_type = "t2.micro"
+
+# Application Port
+app_port = 5000
+
+# SSH Access - IMPORTANT: Update this with your IP for security!
+# Format: ["YOUR_IP/32"] or ["10.0.0.0/8"] for a network range
+# Example: ["203.0.113.45/32"] for a single IP
+allowed_ssh_cidr = ["0.0.0.0/0"]  # ⚠️ WARNING: Open to world. Change in production!
+
+# Application Port Access
+# In production, restrict this to your load balancer or specific IPs
+allowed_app_cidr = ["0.0.0.0/0"]  # ⚠️ WARNING: Open to world. Consider restricting in production
+
+# KMS Key for EBS Encryption (optional)
+# If not specified, AWS managed keys will be used
+# kms_key_id = "arn:aws:kms:us-east-1:ACCOUNT_ID:key/KEY_ID"
+kms_key_id = null
+
+# CloudWatch Logs Retention
+log_retention_days = 30
+
+# Create Vulnerable Instance for Testing Pipeline (for comparison)
+create_vulnerable_instance = false
+
+# Additional Tags
+tags = {
+  Project     = "DevOps-Security-Project"
+  Team        = "DevOps"
+  ManagedBy   = "Terraform"
+  CostCenter  = "Engineering"
+}
